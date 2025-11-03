@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{ contact.last_name }} {{ contact.first_name }}</title></head>
+<body>
+  <h1>{{ contact.last_name }} {{ contact.first_name }}</h1>
+  {% if contact.middle_name %}<p>Отчество: {{ contact.middle_name }}</p>{% endif %}
+  <p>Телефон: {{ contact.phone }}</p>
+  <p>E-mail: {{ contact.email }}</p>
+  <p>Дата рождения: {{ contact.birth_date }}</p>
+  {% if contact.photo %}
+    <img src="{{ contact.photo.url }}" alt="Фото" style="max-width:200px;">
+  {% endif %}
+  <p><a href="{% url 'contact_list' %}">К списку</a></p>
+  <a href="{% url 'delete_contact' contact.pk %}">Удалить контакт</a>
+
+</body>
+</html>
+
